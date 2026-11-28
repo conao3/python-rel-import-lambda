@@ -1,4 +1,8 @@
-# rel-import-lambda
+<p align="center"><img src="docs/assets/banner.png" alt="rel-import-lambda: Shows how to use relative imports in Python AWS Lambda functions" width="880"></p>
+<p align="center"><strong>Shows how to use relative imports in Python AWS Lambda functions</strong></p>
+<p align="center"><a href="https://github.com/conao3/python-rel-import-lambda/actions/workflows/ci.yml"><img src="https://github.com/conao3/python-rel-import-lambda/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://github.com/conao3/python-rel-import-lambda/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-rel-import-lambda?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="#getting-started">Getting Started</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+<h1>rel-import-lambda</h1>
 
 A reference implementation demonstrating how to properly use relative imports in Python AWS Lambda functions.
 
