@@ -1,75 +1,41 @@
 <p align="center"><img src="docs/assets/banner.png" alt="rel-import-lambda: Shows how to use relative imports in Python AWS Lambda functions" width="880"></p>
 <p align="center"><strong>Shows how to use relative imports in Python AWS Lambda functions</strong></p>
-<p align="center"><a href="https://github.com/conao3/python-rel-import-lambda/actions/workflows/ci.yml"><img src="https://github.com/conao3/python-rel-import-lambda/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://github.com/conao3/python-rel-import-lambda/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-rel-import-lambda?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="https://github.com/conao3/python-rel-import-lambda/actions/workflows/ci.yml"><img src="https://github.com/conao3/python-rel-import-lambda/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/python-rel-import-lambda" alt="License"></a> <a href="https://github.com/conao3/python-rel-import-lambda/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-rel-import-lambda?style=flat" alt="GitHub stars"></a></p>
 <p align="center"><a href="#getting-started">Getting Started</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
-<h1>rel-import-lambda</h1>
 
-A reference implementation demonstrating how to properly use relative imports in Python AWS Lambda functions.
-
-## Overview
-
-When deploying Python code to AWS Lambda, managing imports can be tricky, especially when using relative imports within your function code. This project provides a working example of a Lambda function structure that correctly handles relative imports.
-
-## Project Structure
-
-```
-app/
-  function/
-    sample_function/
-      index.py      # Lambda handler entry point
-      util.py       # Utility module with shared functions
-test/
-  app/
-    function/
-      sample_function/
-        test_main.py
-```
-
-## Key Concept
-
-The project demonstrates using relative imports (`from . import util`) instead of absolute imports within Lambda function code. This approach:
-
-- Keeps function code modular and organized
-- Avoids import path issues when Lambda executes your code
-- Makes local development and testing more straightforward
-
-## Requirements
-
-- Python 3.11 or higher
-- Poetry (for dependency management)
+Python AWS Lambda handlers often fail with `ImportError: attempted relative import with no known parent package` when tests and deployment packages resolve module paths differently. `rel-import-lambda` is a minimal reference layout demonstrating how to structure Lambda packages so relative imports such as `from . import util` work consistently under both Lambda invocation and `pytest`.
 
 ## Getting Started
 
-### Installation
+Clone the repository and install dependencies with Poetry:
 
 ```bash
+git clone https://github.com/conao3/python-rel-import-lambda.git
+cd python-rel-import-lambda
 poetry install
 ```
 
-### Running Tests
+## Usage
+
+Run the test suite to verify the relative import layout:
 
 ```bash
 poetry run pytest
 ```
 
-## Usage
+### Package Layout
 
-The sample function shows the pattern:
-
-```python
-# index.py
-from . import util
-
-def main():
-    return util.version()
+```text
+app/
+└── function/
+    └── sample_function/
+        ├── __init__.py
+        ├── index.py      # Lambda handler using `from . import util`
+        └── util.py       # Shared helper module
 ```
 
-```python
-# util.py
-def version():
-    return "0.0.1"
-```
+Configure the AWS Lambda handler path as `app.function.sample_function.index.handler` so Python loads `sample_function` as a package and resolves relative imports cleanly.
 
 ## License
 
-This project is provided as a reference implementation.
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
